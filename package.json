@@ -1,9 +1,9 @@
 {
   "name": "clarity",
   "type": "module",
-  "version": "3.8.0",
+  "version": "3.8.1",
   "private": true,
-  "packageManager": "pnpm@12.5.1",
+  "packageManager": "pnpm@12.8.1",
   "license": "(MIT OR CC-BY-NC-SA-4.0)",
   "homepage": "https://github.com/L33Z22L11/blog-v3",
   "engines": {
@@ -11,20 +11,21 @@
     "pnpm": ">=10"
   },
   "scripts": {
-    "prepare": "pnpm clean:cache && nuxt prepare",
+    "prepare": "nuxt prepare",
     "clean:cache": "rimraf .data node_modules/.cache",
     "dev": "nuxt dev",
     "dev:host": "nuxt dev --host",
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "bump": "pnpx taze -w && pnpm clean --lockfile && pnpm install",
+    "bump": "pnpx taze major -w --exclude typescript && pnpm clean --lockfile && pnpm install",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "init-project": "unrun scripts/init-project.ts",
     "new": "unrun scripts/new-blog.ts",
     "check:feed": "unrun scripts/framework/get-feed.ts",
-    "check:feed/all": "unrun scripts/framework/check-all-feeds.ts"
+    "check:feed/all": "unrun scripts/framework/check-all-feeds.ts",
+    "test": "unrun tests/index.ts"
   },
   "dependencies": {
     "@bikariya/image-viewer": "catalog:ui",
@@ -74,15 +75,14 @@
     "cspell": "catalog:quality",
     "eslint": "catalog:quality",
     "fast-xml-builder": "catalog:util",
+    "lightningcss": "catalog:framework",
     "nuxt-llms": "catalog:content",
     "oxc-minify": "catalog:util",
     "p-limit": "catalog:util",
-    "postcss-nesting": "catalog:framework",
     "rehype-katex": "catalog:content",
     "remark-math": "catalog:content",
     "remark-reading-time": "catalog:content",
     "rimraf": "catalog:util",
-    "strip-ansi": "catalog:util",
     "typescript": "catalog:framework",
     "unplugin-yaml": "catalog:framework",
     "unrun": "catalog:framework"
