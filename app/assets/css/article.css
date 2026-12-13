@@ -69,6 +69,10 @@
 		height: auto;
 		max-width: 100%;
 
+		&[height] {
+			width: auto;
+		}
+
 		&.icon {
 			height: 1.4em;
 			vertical-align: middle;
@@ -78,7 +82,7 @@
 		&:not([class]), &.image {
 			display: block;
 			margin: 1rem auto;
-			border-radius: 0.5rem;
+			border-radius: 0.25rem;
 		}
 	}
 
